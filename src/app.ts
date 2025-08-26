@@ -6,7 +6,6 @@ const session = require("express-session");
 const swaggerUi = require("swagger-ui-express");
 const swaggerFile = require("./swagger-output.json");
 import setupAssociations from "./models/associations";
-const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 
 const app = express();
@@ -27,22 +26,6 @@ app.use(session({ secret: "secret", resave: false, saveUninitialized: true }));
 // Initialize Passport and restore authentication state, if any, from the session.
 app.use(passport.initialize());
 app.use(passport.session());
-
-// Configure Passport to use Google OAuth
-// passport.use(
-//   new GoogleStrategy(
-//     {
-//       clientID:
-//         "963971329364-cv3hdpfu5c7hb4g1lgnafd9c6j7u7q85.apps.googleusercontent.com",
-//       clientSecret: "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",
-//       callbackURL: "http://localhost:3005/api/auth/google/callback",
-//     },
-//     function (accessToken: any, refreshToken: any, profile: any, done: any) {
-//       // In a production app, you would want to save the profile info to the database here.
-//       return done(null, profile);
-//     }
-//   )
-// );
 
 // Serialize user info into the session
 passport.serializeUser((user: any, done: any) => {
